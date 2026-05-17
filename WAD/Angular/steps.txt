@@ -1,0 +1,271 @@
+======================================================================
+    COMPLETE STEP-BY-STEP ANGULAR USER AUTHENTICATION APP GUIDE
+======================================================================
+
+This document contains everything you need to set up, build, and run a 
+responsive Angular registration, login, and profile tracking system 
+from scratch within a 1-hour practical lab session.
+
+----------------------------------------------------------------------
+PHASE 1: ENVIRONMENT INSTALLATION STEPS
+----------------------------------------------------------------------
+
+Before writing Angular code, your machine needs Node.js and the Angular CLI.
+
+Step 1: Install Node.js & NPM
+* Open your browser and go to: https://nodejs.org/
+* Download and install the "LTS" (Long Term Support) version for Windows/Mac.
+* Run the installer using all default settings. 
+* To verify it installed successfully, open your Command Prompt/PowerShell 
+  and run:
+  node -v
+  npm -v
+
+Step 2: Install Angular CLI globally
+* Inside your terminal, run the following command to download the 
+  Angular Command Line Interface tool:
+  npm install -g @angular/cli
+* Verify the installation by checking the framework version tool:
+  ng version
+
+----------------------------------------------------------------------
+PHASE 2: PROJECT CREATION & FILE EDITING STEPS
+----------------------------------------------------------------------
+
+Step 3: Generate a New Angular Project
+* Navigate to your desired desktop workspace folder and run:
+  ng new simple-auth-app --routing=true --style=css
+* Note: The '--routing=true' flag automatically builds the navigation file.
+
+Step 4: Navigate into the Project and Generate Components
+* Change your directory location into the newly created folder:
+  cd simple-auth-app
+* Run these three generation commands to automatically construct your views:
+  ng g component register
+  ng g component login
+  ng g component profile
+
+Step 5: Navigate to src/app/app-routing.module.ts
+* Open this file and replace its entire contents with the following complete code block:
+
+import { NgModule } from '@angular/core';
+import { RouterModule, Routes } from '@angular/router';
+import { RegisterComponent } from './register/register.component';
+import { LoginComponent } from './login/login.component';
+import { ProfileComponent } from './profile/profile.component';
+
+const routes: Routes = [
+  { path: '', redirectTo: 'login', pathMatch: 'full' },
+  { path: 'register', component: RegisterComponent },
+  { path: 'login', component: LoginComponent },
+  { path: 'profile', component: ProfileComponent }
+];
+
+@NgModule({
+  imports: [RouterModule.forRoot(routes)],
+  exports: [RouterModule]
+})
+export class AppRoutingModule { }
+
+
+Step 6: Navigate to src/app/app.module.ts
+* Open this file and replace its entire contents with the following complete code block:
+
+import { NgModule } from '@angular/core';
+import { BrowserModule } from '@angular/platform-browser';
+import { FormsModule } from '@angular/forms'; 
+import { AppRoutingModule } from './app-routing.module';
+import { AppComponent } from './app.component';
+import { RegisterComponent } from './register/register.component';
+import { LoginComponent } from './login/login.component';
+import { ProfileComponent } from './profile/profile.component';
+
+@NgModule({
+  declarations: [
+    AppComponent,
+    RegisterComponent,
+    LoginComponent,
+    ProfileComponent
+  ],
+  imports: [
+    BrowserModule,
+    AppRoutingModule,
+    FormsModule
+  ],
+  providers: [],
+  bootstrap: [AppComponent]
+})
+export class AppModule { }
+
+
+Step 7: Navigate to src/app/app.component.html
+* Open this file, delete everything currently inside it, and paste only this single routing directive:
+
+<router-outlet></router-outlet>
+
+
+Step 8: Navigate to src/app/register/register.component.ts
+* Open this file and replace its entire contents with the following complete logic code block:
+
+import { Component } from '@angular/core';
+import { Router } from '@angular/router';
+
+@Component({
+  selector: 'app-register',
+  templateUrl: './register.component.html'
+})
+export class RegisterComponent {
+  user = { name: '', email: '', password: '' };
+
+  constructor(private router: Router) {}
+
+  onRegister() {
+    localStorage.setItem('registeredUser', JSON.stringify(this.user));
+    alert('Registration Successful! Redirecting to Login...');
+    this.router.navigate(['/login']);
+  }
+}
+
+
+Step 9: Navigate to src/app/register/register.component.html
+* Open this file and replace its entire contents with the following complete user interface code block:
+
+<div style="max-width: 400px; margin: 50px auto; padding: 20px; border: 1px solid #ccc; border-radius: 8px; font-family: Arial;">
+  <h2>Register User</h2>
+  <form (ngSubmit)="onRegister()">
+    <label>Full Name:</label>
+    <input type="text" [(ngModel)]="user.name" name="name" required style="width:100%; margin-bottom:10px; padding:6px;">
+    
+    <label>Email Address:</label>
+    <input type="email" [(ngModel)]="user.email" name="email" required style="width:100%; margin-bottom:10px; padding:6px;">
+    
+    <label>Password:</label>
+    <input type="password" [(ngModel)]="user.password" name="password" required style="width:100%; margin-bottom:15px; padding:6px;">
+    
+    <button type="submit" style="width:100%; padding: 10px; background: blue; color: white; border: none; font-weight:bold; cursor: pointer;">Register</button>
+  </form>
+  <p style="margin-top:10px;">Already have an account? <a routerLink="/login">Login here</a></p>
+</div>
+
+
+Step 10: Navigate to src/app/login/login.component.ts
+* Open this file and replace its entire contents with the following complete authentication code block:
+
+import { Component } from '@angular/core';
+import { Router } from '@angular/router';
+
+@Component({
+  selector: 'app-login',
+  templateUrl: './login.component.html'
+})
+export class LoginComponent {
+  loginData = { email: '', password: '' };
+
+  constructor(private router: Router) {}
+
+  onLogin() {
+    const savedUser = JSON.parse(localStorage.getItem('registeredUser') || '{}');
+
+    if (savedUser.email === this.loginData.email && savedUser.password === this.loginData.password) {
+      localStorage.setItem('currentUser', JSON.stringify(savedUser));
+      this.router.navigate(['/profile']);
+    } else {
+      alert('Authentication Failed! Invalid Email or Password.');
+    }
+  }
+}
+
+
+Step 11: Navigate to src/app/login/login.component.html
+* Open this file and replace its entire contents with the following complete login layout code block:
+
+<div style="max-width: 400px; margin: 50px auto; padding: 20px; border: 1px solid #ccc; border-radius: 8px; font-family: Arial;">
+  <h2>Login User</h2>
+  <form (ngSubmit)="onLogin()">
+    <label>Email Address:</label>
+    <input type="email" [(ngModel)]="loginData.email" name="email" required style="width:100%; margin-bottom:10px; padding:6px;">
+    
+    <label>Password:</label>
+    <input type="password" [(ngModel)]="loginData.password" name="password" required style="width:100%; margin-bottom:15px; padding:6px;">
+    
+    <button type="submit" style="width:100%; padding: 10px; background: green; color: white; border: none; font-weight:bold; cursor: pointer;">Login</button>
+  </form>
+  <p style="margin-top:10px;">Don't have an account? <a routerLink="/register">Register here</a></p>
+</div>
+
+
+Step 12: Navigate to src/app/profile/profile.component.ts
+* Open this file and replace its entire contents with the following complete profile dashboard code block:
+
+import { Component, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
+
+@Component({
+  selector: 'app-profile',
+  templateUrl: './profile.component.html'
+})
+export class ProfileComponent implements OnInit {
+  currentUser: any = null;
+
+  constructor(private router: Router) {}
+
+  ngOnInit() {
+    const user = localStorage.getItem('currentUser');
+    if (!user) {
+      alert('Access Denied. Redirecting back to Login screen...');
+      this.router.navigate(['/login']);
+    } else {
+      this.currentUser = JSON.parse(user);
+    }
+  }
+
+  onLogout() {
+    localStorage.removeItem('currentUser');
+    this.router.navigate(['/login']);
+  }
+}
+
+
+Step 13: Navigate to src/app/profile/profile.component.html
+* Open this file and replace its entire contents with the following complete profile display layout:
+
+<div *ngIf="currentUser" style="max-width: 400px; margin: 50px auto; padding: 20px; border: 1px solid #ccc; border-radius: 8px; text-align: center; font-family: Arial;">
+  <h2>User Profile</h2>
+  <hr>
+  <p style="font-size: 18px;"><strong>Welcome back,</strong> {{ currentUser.name }}!</p>
+  <p style="font-size: 16px;"><strong>Registered Email:</strong> {{ currentUser.email }}</p>
+  <hr>
+  <button (click)="onLogout()" style="padding: 10px 20px; background: red; color: white; border: none; cursor: pointer; font-weight:bold;">Logout</button>
+</div>
+
+----------------------------------------------------------------------
+PHASE 4: COMPILATION & APP VERIFICATION
+----------------------------------------------------------------------
+
+Step 14: Launch the Local Web App Server
+* In your project folder terminal shell, execute the execution command:
+  ng serve
+* Open your web browser and navigate directly to: http://localhost:4200
+* Test your full 1-hour authentication flow layout setup securely.
+
+======================================================================
+                 CRITICAL LAB VIVA QUESTIONS ON ANGULAR
+======================================================================
+
+Q1: What is Two-Way Data Binding in Angular? How did you use it?
+A1: Two-Way Data Binding links the view (HTML) with the component code 
+    (TypeScript) simultaneously. We used it via the [(ngModel)] syntax. 
+    When the user types inside the input field, the data changes in 
+    TypeScript automatically, and vice-versa.
+
+Q2: What is the purpose of <router-outlet> in app.component.html?
+A2: It acts as a dynamic placeholder or window container wrapper. Angular 
+    uses it to load whichever component matches the current active URL path 
+    (Login, Register, or Profile) without triggering an expensive, full web page refresh.
+
+Q3: What is the role of the ngOnInit lifecycle hook?
+A3: ngOnInit is an Angular Lifecycle hook that automatically fires exactly 
+    once right after the component initialization steps complete. We used it 
+    in the profile component to instantly inspect the authorization token state 
+    before showing the restricted area.
+======================================================================

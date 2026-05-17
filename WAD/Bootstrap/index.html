@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Admin Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <style>
+        /* Sidebar styling for desktop screens */
+        @media (min-width: 768px) {
+            .sidebar {
+                position: fixed;
+                top: 0;
+                bottom: 0;
+                left: 0;
+                width: 240px;
+                z-index: 100;
+                box-shadow: 2px 0 5px rgba(0,0,0,0.1);
+            }
+            .main-content {
+                margin-left: 240px; /* Pushes content to the right of sidebar */
+            }
+        }
+    </style>
+</head>
+<body class="bg-light">
+
+    <div class="container-fluid">
+        <div class="row">
+            
+            <nav class="col-md-3 col-lg-2 d-md-block bg-dark text-white sidebar p-3">
+                <h4 class="text-center py-2 border-bottom border-secondary">Admin Menu</h4>
+                <ul class="nav flex-column mt-3">
+                    <li class="nav-item mb-2">
+                        <a class="nav-link text-white active bg-primary rounded" href="#">🏠 Dashboard</a>
+                    </li>
+                    <li class="nav-item mb-2">
+                        <a class="nav-link text-white-50" href="#">🛒 E-Commerce</a>
+                    </li>
+                    <li class="nav-item mb-2">
+                        <a class="nav-link text-white-50" href="#">🎓 College Portal</a>
+                    </li>
+                    <li class="nav-item mb-2">
+                        <a class="nav-link text-white-50" href="#">📝 Exam Cell</a>
+                    </li>
+                    <li class="nav-item mb-2">
+                        <a class="nav-link text-white-50" href="#">⚙️ Settings</a>
+                    </li>
+                </ul>
+            </nav>
+
+            <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4 main-content">
+                
+                <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+                    <h1 class="h2">System Overview Dashboard</h1>
+                    <span class="badge bg-success p-2">Status: Active</span>
+                </div>
+
+                <div class="row g-3 mb-4">
+                    
+                    <div class="col-12 col-sm-6 col-lg-4">
+                        <div class="card bg-primary text-white shadow-sm h-100">
+                            <div class="card-body">
+                                <h6 class="card-title text-uppercase opacity-75">Total Sales Revenue</h6>
+                                <h2 class="card-text fw-bold">$12,450</h2>
+                                <small>+15% increase today</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-sm-6 col-lg-4">
+                        <div class="card bg-success text-white shadow-sm h-100">
+                            <div class="card-body">
+                                <h6 class="card-title text-uppercase opacity-75">Student Enrollments</h6>
+                                <h2 class="card-text fw-bold">1,840</h2>
+                                <small>24 Pending approvals</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-sm-6 col-lg-4">
+                        <div class="card bg-warning text-dark shadow-sm h-100">
+                            <div class="card-body">
+                                <h6 class="card-title text-uppercase opacity-75">Exams Scheduled</h6>
+                                <h2 class="card-text fw-bold">12 Active</h2>
+                                <small>Next paper at 02:00 PM</small>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="card shadow-sm border-0">
+                    <div class="card-header bg-white py-3">
+                        <h5 class="mb-0 fw-bold">Recent System Activities</h5>
+                    </div>
+                    <div class="card-body p-0">
+                        <div class="table-responsive">
+                            <table class="table table-striped align-middle mb-0">
+                                <thead class="table-dark">
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Module</th>
+                                        <th>Activity Log</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>#001</td>
+                                        <td>E-Commerce</td>
+                                        <td>Order payment processed</td>
+                                        <td><span class="badge bg-success">Success</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>#002</td>
+                                        <td>College</td>
+                                        <td>New student profile updated</td>
+                                        <td><span class="badge bg-warning text-dark">Pending</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>#003</td>
+                                        <td>Exam</td>
+                                        <td>Data Structures keys uploaded</td>
+                                        <td><span class="badge bg-info">Dispatched</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+            </main>
+
+        </div>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,110 @@
+======================================================================
+     PRACTICAL SESSION VIVA GUIDE: AJAX POST & LOCAL STORAGE APP
+======================================================================
+
+This document explains exactly how your JavaScript registration and 
+data listing system works, followed by the most common viva questions.
+
+----------------------------------------------------------------------
+1. FORM INTERCEPTION (e.preventDefault())
+----------------------------------------------------------------------
+* By default, HTML forms reload the entire page when a user clicks the
+  "Submit" or "Register" button.
+* We intercept this using: e.preventDefault();
+* This halts the browser's native behavior, allowing our JavaScript 
+  to handle the data silently in the background without refreshing 
+  the page.
+
+----------------------------------------------------------------------
+2. WORKING WITH BROWSER STORAGE (localStorage)
+----------------------------------------------------------------------
+* The 'localStorage' object allows web applications to store data 
+  persistently directly inside the user's browser. This data survives 
+  even if the browser window is closed.
+  
+* String Limitations: LocalStorage can ONLY store flat strings (text). 
+  It cannot natively store complex objects or arrays.
+  
+* The Solution (Serialization):
+  - JSON.parse(): Used to read the data. It takes the text string from 
+    localStorage and converts it back into a live JavaScript array.
+  - JSON.stringify(): Used to save the data. It takes our updated 
+    JavaScript array/object and flattens it into a plain text string 
+    so localStorage can accept it.
+
+----------------------------------------------------------------------
+3. UNDERSTANDING ASYNCHRONOUS AJAX POST (fetch API)
+----------------------------------------------------------------------
+* AJAX stands for Asynchronous JavaScript And XML. It allows a web 
+  page to update data over a network without reloading the page.
+* We use the modern 'fetch()' method to perform our AJAX POST request.
+* We specify the 'method: POST' to tell the target server that we 
+  are sending new data, not just reading it.
+* We attach headers ({ 'Content-Type': 'application/json' }) to explicitly 
+  warn the remote server that our data payload is encoded cleanly as 
+  a modern JSON object.
+
+----------------------------------------------------------------------
+4. SIMULATED BACKEND INTERACTION (ReqRes API)
+----------------------------------------------------------------------
+* Setting up a backend server (like Node.js, PHP, or Java) takes a 
+  lot of time and is difficult to do in a 1-hour lab session.
+* Instead, we use a live mock API endpoint: 'https://reqres.in/api/users'
+* This endpoint is designed for testing AJAX network connections. 
+  When we POST data to it, it processes our request, simulates a database 
+  insertion, and returns an HTTP success code alongside a unique "id" 
+  to confirm it received the user data.
+
+----------------------------------------------------------------------
+5. DYNAMIC DOM MANIPULATION (list.html)
+----------------------------------------------------------------------
+* When list.html loads, it immediately extracts the text array out of 
+  localStorage and converts it back into readable objects.
+* We use a 'forEach' loop to iterate through every user object saved 
+  inside our list array.
+* During the loop, we dynamically build HTML table rows (<tr> and <td>) 
+  and append them directly into the page using the 'innerHTML' property. 
+  This populates the table dynamically without needing static code.
+
+======================================================================
+                    VIVA VOCE / INTERVIEW QUESTIONS
+======================================================================
+
+Q1: What does AJAX stand for and what is its main advantage?
+A1: AJAX stands for Asynchronous JavaScript And XML. Its main advantage 
+    is that it allows web pages to exchange data with a server and 
+    update parts of a web page asynchronously, without reloading the 
+    entire page.
+
+Q2: What is the difference between an HTTP GET and an HTTP POST request?
+A2: A GET request is used to retrieve/request data from a specified 
+    resource (e.g., loading a user list). A POST request is used to 
+    send/upload data to a server to create or update a resource 
+    (e.g., submitting a registration form).
+
+Q3: Why did you use JSON.stringify() and JSON.parse() in your script?
+A3: HTML5 localStorage can only save data as strings. JSON.stringify() 
+    converts our JavaScript data array into a plain text string so it 
+    can be saved. JSON.parse() does the opposite—it converts that saved 
+    text string back into a usable JavaScript array when loading the page.
+
+Q4: What is the purpose of e.preventDefault() in the form submit event?
+A4: It stops the browser's default form submission action, which would 
+    normally refresh the page or redirect to a new URL. This allows 
+    JavaScript to intercept the data and send it using AJAX instead.
+
+Q5: What is the difference between localStorage and sessionStorage?
+A5: Data stored in localStorage has no expiration time and persists 
+    even when the browser or tab is closed. Data stored in sessionStorage 
+    is cleared automatically as soon as the specific browser tab is closed.
+
+Q6: What does the fetch() method return?
+A6: The fetch() method returns a JavaScript "Promise" object. This Promise 
+    eventually resolves into a Response object representing the completion 
+    or failure of the asynchronous network operation.
+
+Q7: Why do we specify headers like 'Content-Type': 'application/json'?
+A7: Headers send metadata about the request. Specifying 'application/json' 
+    explicitly tells the server backend exactly how the request body text 
+    is formatted so it can parse the properties correctly.
+======================================================================

@@ -1,0 +1,190 @@
+======================================================================
+    COMPLETE STEP-BY-STEP NODE.JS STATIC WEB SERVER GUIDE
+======================================================================
+
+This document contains everything you need to set up, build, and run a 
+static web server using Node.js and Express from scratch within a 
+1-hour practical lab session.
+
+----------------------------------------------------------------------
+PHASE 1: ENVIRONMENT & PROJECT INITIALIZATION
+----------------------------------------------------------------------
+
+Before starting, ensure Node.js is installed on your system (see the 
+Angular guide for Node.js installation steps if needed).
+
+Step 1: Create a Project Directory
+* Open your Command Prompt or PowerShell and create a new folder:
+  mkdir node-static-server
+* Move inside that newly created folder:
+  cd node-static-server
+
+Step 2: Initialize the Node.js Project
+* Run the following initialization command to create a package.json file:
+  npm init -y
+* Note: The '-y' flag accepts all default configurations automatically.
+
+Step 3: Install the Express Framework
+* Install Express, which is the standard, lightweight web server framework for Node.js:
+  npm install express
+
+----------------------------------------------------------------------
+PHASE 2: PROJECT STRUCTURE CREATION
+----------------------------------------------------------------------
+
+Step 4: Create the Required Files and Folders
+* Inside your project folder, create a server script file named 'server.js'.
+* Create a new folder named 'public'. This folder will hold your static website assets.
+* Inside that 'public' folder, create two files: 'index.html' and 'style.css'.
+
+Your directory structure must look exactly like this:
+node-static-server/
+│
+├── node_modules/          (Auto-generated)
+├── package.json           (Auto-generated)
+├── package-lock.json      (Auto-generated)
+├── server.js              (Your Backend Server Script)
+└── public/                (Your Static Assets Folder)
+    ├── index.html         (Your Website Structure)
+    └── style.css          (Your Website Styling)
+
+----------------------------------------------------------------------
+PHASE 3: FILE EDITING STEPS
+----------------------------------------------------------------------
+
+Step 5: Navigate to server.js
+* Open this file in your text editor and paste the following complete server configuration code:
+
+const express = require('express');
+const path = require('path');
+const app = express();
+const PORT = 3000;
+
+// Serve all static files from the 'public' directory
+app.use(express.static(path.join(__dirname, 'public')));
+
+// Fallback route to serve index.html for the root URL
+app.get('/', (req, res) => {
+    res.sendFile(path.join(__dirname, 'public', 'index.html'));
+});
+
+// Start the server
+app.listen(PORT, () => {
+    console.log(`Server is running at http://localhost:${PORT}`);
+});
+
+
+Step 6: Navigate to public/index.html
+* Open this file and paste the following complete HTML user interface structure:
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Node.js Static Site</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="welcome-container">
+        <h1>Node.js Static Web Server</h1>
+        <p class="status-tag">Status: Connected Successfully</p>
+        <p>This HTML webpage, along with its linked CSS sheet, is being served dynamically out of an isolated backend Node.js environment using Express.static middleware.</p>
+        <button onclick="alert('JavaScript inside a static webpage works perfectly!')">Test Interactions</button>
+    </div>
+</body>
+</html>
+
+
+Step 7: Navigate to public/style.css
+* Open this file and paste the following complete styling layout rules:
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f0f2f5;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.welcome-container {
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    max-width: 450px;
+}
+
+h1 {
+    color: #333333;
+    margin-bottom: 10px;
+}
+
+.status-tag {
+    background-color: #d4edda;
+    color: #155724;
+    padding: 6px 12px;
+    border-radius: 20px;
+    display: inline-block;
+    font-weight: bold;
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+p {
+    color: #666666;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+button {
+    background-color: #007bff;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    font-size: 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+button:hover {
+    background-color: #0056b3;
+}
+
+----------------------------------------------------------------------
+PHASE 4: RUNNING THE APPLICATION
+----------------------------------------------------------------------
+
+Step 8: Execution and Verification
+* In your project folder terminal, execute the following runtime execution command:
+  node server.js
+* You should immediately see this message printed in your console log:
+  "Server is running at http://localhost:3000"
+* Open your web browser and navigate directly to: http://localhost:3000
+
+======================================================================
+                 CRITICAL LAB VIVA QUESTIONS ON NODE.JS
+======================================================================
+
+Q1: What does 'npm init' do and why do we use it?
+A1: 'npm init' initializes a brand new Node.js project environment by 
+    generating a 'package.json' file. This metadata file keeps track of 
+    important configuration data, custom operational scripts, and external 
+    dependencies (like Express) required by the app.
+
+Q2: What is the purpose of 'express.static()' middleware?
+A2: It is a built-in middleware function in Express. It tells the backend 
+    server to automatically host and serve raw, unprocessed assets—such as 
+    HTML, CSS documents, client-side JavaScript scripts, or images—directly 
+    from a specified directory path (in this case, our 'public' folder).
+
+Q3: What is the difference between a static website and a dynamic website?
+A3: A static website delivers the exact same pre-written code files directly 
+    to every visitor's web browser without changing content dynamically. 
+    A dynamic website can construct page layouts or generate data on-the-fly 
+    per user request by interacting with an active server-side database.
+======================================================================

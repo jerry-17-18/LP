@@ -1,0 +1,203 @@
+======================================================================
+    COMPLETE STEP-BY-STEP JQUERY MOBILE WEBSITE GUIDE (REAL-WORLD)
+======================================================================
+
+This document contains everything you need to set up, build, and run a 
+multi-page mobile website for a real-world scenario (Campus Student Portal) 
+using jQuery Mobile from scratch within a 1-hour practical lab session.
+
+----------------------------------------------------------------------
+PHASE 1: ENVIRONMENT & ARCHITECTURE OVERVIEW
+----------------------------------------------------------------------
+
+Unlike Angular, jQuery Mobile does not require any installation commands, 
+Node.js downloads, or command-line compilation. It runs directly inside 
+the browser using Content Delivery Network (CDN) links.
+
+A unique feature of jQuery Mobile is its "Single-Page Multi-page" architecture. 
+Instead of creating separate HTML files for separate pages, you can define 
+multiple distinct screens inside a SINGLE HTML file using different `data-role="page"` 
+containers. The framework automatically manages the smooth mobile transitions 
+between them.
+
+----------------------------------------------------------------------
+PHASE 2: PROJECT STRUCTURE CREATION
+----------------------------------------------------------------------
+
+Step 1: Create a Project Directory
+* Open your Command Prompt, PowerShell, or File Explorer and create a folder:
+  mkdir jquery-mobile-site
+* Move inside that newly created folder:
+  cd jquery-mobile-site
+
+Step 2: Create the Main Document File
+* Inside your 'jquery-mobile-site' folder, create a single file named 'index.html'.
+
+Your directory structure will look like this:
+jquery-mobile-site/
+└── index.html             (Your complete Multi-Page Mobile Web App)
+
+----------------------------------------------------------------------
+PHASE 3: COMPLETE APPLICATION IMPLEMENTATION
+----------------------------------------------------------------------
+
+Step 3: Navigate to index.html
+* Open this file in your text editor and paste the following complete 
+  code block. It contains real-world content for a Campus Portal including 
+  announcements, academic details, and a contact support form:
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Student Portal</title>
+
+    <link rel="stylesheet" href="https://code.jquery.com/mobile/1.4.5/jquery.mobile-1.4.5.min.css" />
+
+    <script src="https://code.jquery.com/jquery-1.11.1.min.js"></script>
+
+    <script src="https://code.google.com/jquery/mobile/1.4.5/jquery.mobile-1.4.5.min.js"></script>
+</head>
+<body>
+
+    <div data-role="page" id="homePage" data-theme="b">
+        
+        <div data-role="header">
+            <h1>Campus Portal</h1>
+        </div>
+
+        <div role="main" class="ui-content" style="text-align: center;">
+            <h2>Welcome back, Student</h2>
+            <p>Access your exam schedules, term performance tracking metrics, attendance status, and campus notifications directly from your smartphone.</p>
+            
+            <a href="#aboutPage" class="ui-btn ui-corner-all ui-shadow ui-btn-inline ui-icon-info ui-btn-icon-right">View Term Schedule</a>
+        </div>
+
+        <div data-role="footer" data-position="fixed">
+            <div data-role="navbar">
+                <ul>
+                    <li><a href="#homePage" class="ui-btn-active ui-state-persist" data-icon="home">Home</a></li>
+                    <li><a href="#aboutPage" data-icon="info">Academic Info</a></li>
+                    <li><a href="#contactPage" data-icon="mail">Helpdesk</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+
+    <div data-role="page" id="aboutPage" data-theme="b">
+        
+        <div data-role="header">
+            <a href="#homePage" data-icon="arrow-l" data-rel="back">Back</a>
+            <h1>Academic Info</h1>
+        </div>
+
+        <div role="main" class="ui-content">
+            <h3>Current Term Overview</h3>
+            <p>Your physical attendance parameter tracking is active. Ensure your class presence remains above the institutional 75% threshold to maintain eligibility for end-semester assessments.</p>
+            
+            <div data-role="collapsible" data-collapsed="true">
+                <h4>Click to view Semester Exam Dates</h4>
+                <p>The final term examinations are provisionally scheduled to commence from the second week of next month. Detailed subject-wise time tables will be published shortly by the Controller of Examinations.</p>
+            </div>
+        </div>
+
+        <div data-role="footer" data-position="fixed">
+            <div data-role="navbar">
+                <ul>
+                    <li><a href="#homePage" data-icon="home">Home</a></li>
+                    <li><a href="#aboutPage" class="ui-btn-active ui-state-persist" data-icon="info">Academic Info</a></li>
+                    <li><a href="#contactPage" data-icon="mail">Helpdesk</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+
+    <div data-role="page" id="contactPage" data-theme="b">
+        
+        <div data-role="header">
+            <h1>Campus Helpdesk</h1>
+        </div>
+
+        <div role="main" class="ui-content">
+            <h3>Submit Grievance or Enquiry</h3>
+            
+            <form id="contactForm">
+                <div class="ui-field-contain">
+                    <label for="studentName">Student Name:</label>
+                    <input type="text" name="studentName" id="studentName" placeholder="Enter Full Name..." data-clear-btn="true" required>
+                </div>
+
+                <div class="ui-field-contain">
+                    <label for="feedbackMsg">Issue Description:</label>
+                    <textarea name="feedbackMsg" id="feedbackMsg" placeholder="Describe your query regarding registration, SGPA calculations, or fees..." required></textarea>
+                </div>
+
+                <button type="submit" class="ui-btn ui-corner-all ui-shadow ui-btn-b">Submit Ticket</button>
+            </form>
+        </div>
+
+        <div data-role="footer" data-position="fixed">
+            <div data-role="navbar">
+                <ul>
+                    <li><a href="#homePage" data-icon="home">Home</a></li>
+                    <li><a href="#aboutPage" data-icon="info">Academic Info</a></li>
+                    <li><a href="#contactPage" class="ui-btn-active ui-state-persist" data-icon="mail">Helpdesk</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        $(document).on("submit", "#contactForm", function (e) {
+            e.preventDefault(); // Halt default browser redirect
+            
+            // Extract text string values smoothly via standard jQuery abstraction
+            var inputName = $("#studentName").val();
+            alert("Thank you, " + inputName + "! Your support ticket has been logged successfully with the campus administration.");
+            
+            // Clear inputs and dynamically navigate back to the home view container
+            $("#contactForm")[0].reset();
+            $(":mobile-pagecontainer").pagecontainer("change", "#homePage");
+        });
+    </script>
+
+</body>
+</html>
+
+----------------------------------------------------------------------
+PHASE 4: RUNNING AND TESTING THE APPLICATION
+----------------------------------------------------------------------
+
+Step 4: Launch and Inspect
+* You do NOT need to run any local Node.js or terminal server scripts!
+* Simply double-click on your `index.html` file to launch it instantly in any 
+  standard web browser.
+* **To View the Real Mobile Interface Experience:** 1. Press `F12` (or right-click and choose **Inspect**) to open Developer Tools.
+  2. Click on the **Toggle Device Toolbar** icon (looks like a smartphone/tablet icon in the upper corner of the developer pane).
+  3. Choose a mobile device preset model (e.g., iPhone, Pixel) from the dropdown list to see how the touch widgets rendering behaves on screen.
+
+======================================================================
+                 CRITICAL LAB VIVA QUESTIONS ON JQUERY MOBILE
+======================================================================
+
+Q1: What does the viewport meta tag do in the header block?
+A1: The `<meta name="viewport" content="width=device-width, initial-scale=1.0">` 
+    tag controls the dimension properties of virtual view wrappers on mobile screens. 
+    It prevents mobile browsers from rendering sites on tiny desktop scales by forcing 
+    the viewport width layout scale to match the physical width properties of the device.
+
+Q2: How does navigation work inside a single-file jQuery Mobile site layout?
+A2: Navigation leverages simple anchor tag routing rules. By targeting the explicit 
+    hash ID parameters matching target page wrapper blocks (e.g., `href="#aboutPage"`), 
+    the framework intercepts the click, hides the current view container, and transitions 
+    the target page block view layer seamlessly onto the viewport.
+
+Q3: What do the HTML attributes like "data-role" and "data-theme" represent?
+A3: These are custom HTML5 data-attributes used by jQuery Mobile to map widgets. 
+    `data-role` instructs the framework engine to style an element container as a specific 
+    mobile component type (like page, header, content, navbar, button). `data-theme` switches 
+    visual colors between the light theme ('a') and dark background theme aesthetics ('b').
+======================================================================

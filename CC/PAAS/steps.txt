@@ -1,0 +1,171 @@
+======================================================================
+     PRACTICAL LAB GUIDE: DEPLOY A WEB APPLICATION IN PAAS
+======================================================================
+
+This document provides a complete, step-by-step framework to design a 
+Python Flask web application with a frontend login form, track it using Git, 
+and deploy it to a live cloud Platform-as-a-Service (PaaS) environment 
+using Render within a 1-hour session.
+
+----------------------------------------------------------------------
+PHASE 1: ENVIRONMENT & REPOSITORY INITIALIZATION
+----------------------------------------------------------------------
+
+Step 1: Create a Project Workspace
+* Open your Command Prompt or PowerShell and create your project folder:
+  mkdir flask-paas-app
+* Move into that newly created directory:
+  cd flask-paas-app
+
+Step 2: Initialize Git Version Control
+* Turn this local directory into a tracking repository[cite: 36]:
+  git init
+
+----------------------------------------------------------------------
+PHASE 2: PROJECT FILE ARCHITECTURE
+----------------------------------------------------------------------
+
+Step 3: Create the Required Files and Folders
+* Inside your 'flask-paas-app' folder, create your main application script named 'app.py'[cite: 50].
+* Create a folder named 'templates'. Flask looks specifically inside this directory to render user interfaces.
+* Inside that 'templates' folder, create a file named 'login.html'.
+
+Your structural layout must match this pattern exactly:
+flask-paas-app/
+│
+├── app.py                 (Your Backend Logic & Routing Script)
+└── templates/             (Your Frontend Template Storage)
+    └── login.html         (Your Structural Login Web Form)
+
+----------------------------------------------------------------------
+PHASE 3: COMPLETE APPLICATION IMPLEMENTATION
+----------------------------------------------------------------------
+
+Step 4: Navigate to templates/login.html
+* Open this template file and paste the following HTML structure to handle user input payloads[cite: 51]:
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Page</title>
+</head>
+<body style="font-family: Arial; text-align: center; margin-top: 100px;">
+    <h2>Login Form</h2>
+    <form action="/login" method="POST">
+        <input type="text" name="username" placeholder="Enter Username" required style="padding: 8px; margin: 5px;">
+        <br>
+        <input type="password" name="password" placeholder="Enter Password" required style="padding: 8px; margin: 5px;">
+        <br>
+        <button type="submit" style="padding: 8px 20px; background: #007bff; color: white; border: none; cursor: pointer;">Login</button>
+    </form>
+</body>
+</html>
+
+
+Step 5: Navigate to app.py
+* Open your server script and paste the following Python compilation code to process form validation routing parameters[cite: 25, 51]:
+
+from flask import Flask, render_template, request
+
+app = Flask(__name__)
+
+# Hardcoded authentication profiles for demonstration verification
+CORRECT_USER = "admin"
+CORRECT_PASS = "password123"
+
+@app.route('/')
+def home():
+    # Directs browser requests to parse our login form template layout
+    return render_template('login.html')
+
+@app.route('/login', methods=['POST'])
+def login():
+    # Pull incoming parameters dynamically out of the active request form context
+    username = request.form['username']
+    password = request.form['password']
+    
+    # Conditional verification logic matching hardcoded keys
+    if username == CORRECT_USER and password == CORRECT_PASS:
+        return "<h2>Login Successful!</h2>"
+    else:
+        return "<h2>Invalid Username or Password. Please try again.</h2>"
+
+if __name__ == '__main__':
+    app.run(debug=True)
+
+
+----------------------------------------------------------------------
+PHASE 4: PAAS CONFIGURATION MANAGEMENT
+----------------------------------------------------------------------
+
+Step 6: Generate Python Requirement Tracking Manifest
+* A PaaS platform does not know which language runtime modules your app uses. 
+  Generate the tracking file by running this command inside your terminal[cite: 32]:
+  pip freeze > requirements.txt
+* NOTE FOR LABS: If your local machine has too many packages, clear 'requirements.txt' 
+  and paste only these lines to speed up cloud provisioning:
+  Flask==3.0.2
+  gunicorn==21.2.0
+
+----------------------------------------------------------------------
+PHASE 5: CLOUD VERSION SYNCHRONIZATION (GITHUB)
+----------------------------------------------------------------------
+
+Step 7: Record Local Snapshot Versions
+* Add your structural directories into the local staging buffer index area[cite: 38]:
+  git add .
+* Run the execution commit command to checkpoint your file changes locally[cite: 39]:
+  git commit -m "Complete login app structure ready for PaaS deployment"
+
+Step 8: Push Local Branches to GitHub Cloud
+* Open your web browser, navigate to your public GitHub Profile, and create a 
+  blank online repository named 'flask-paas-app'. Leave all defaults unchecked.
+* Map your terminal location to link with that cloud URL target[cite: 41]:
+  git remote add origin https://github.com/YOUR_GITHUB_USERNAME/flask-paas-app.git
+* Force deployment updates straight onto the remote tracking line[cite: 42]:
+  git branch -M main
+  git push -u origin main
+
+----------------------------------------------------------------------
+PHASE 6: DEPLOY TO RENDER LIVE PLATFORM
+----------------------------------------------------------------------
+
+Step 9: Launch Web App Hosting Infrastructure
+1. Open your browser and navigate to the Render Management Console: https://dashboard.render.com/
+2. Register/Login instantly by selecting the "Sign in with GitHub" authentication integration[cite: 60].
+3. Click on the blue **"+ New"** button option and pick **"Web Service"** from the menu selections[cite: 61, 75, 86].
+4. Look under the repository integration segment, find your tracked `flask-paas-app` project branch, and click **"Connect"**[cite: 61, 94].
+5. Update these explicitly requested Environment configuration variables:
+   * **Name:** `mynewloginpage` (or any custom identifier string) [cite: 45, 73]
+   * **Runtime:** `Python 3` [cite: 88]
+   * **Region:** (Leave Default)
+   * **Branch:** `main` [cite: 91]
+   * **Build Command:** `pip install -r requirements.txt`
+   * **Start Command:** `gunicorn app:app` (This starts our Flask application server inside production)
+6. Scroll down, choose the **"Free"** operational cost plan profile tier, and hit **"Deploy Web Service"**[cite: 61, 88].
+7. Wait 1-2 minutes for isolation compilation logs to build successfully[cite: 62]. Once active, copy the live URL deployment line generated right at the top of your layout panel[cite: 62, 92]:
+   `https://mynewloginpage.onrender.com`
+
+Test the live link inside any external browser to verify user authentication actions[cite: 110, 117]!
+
+======================================================================
+                 CRITICAL LAB VIVA QUESTIONS ON PAAS
+======================================================================
+
+Q1: What is a Platform-as-a-Service (PaaS) and how does it save developer time[cite: 7, 8]?
+A1: PaaS is a cloud layer delivery environment that lets developers write code, compile application logic, 
+    and deploy live web services seamlessly without spending time configuring the host network hardware, 
+    updating low-level server kernels, or handling OS level scaling tools manually[cite: 8, 11].
+
+Q2: Why did we need to include a tool named 'gunicorn' for our production start command?
+A2: The native runner built right inside Python Flask (`app.run()`) is single-threaded and built exclusively 
+    for local debug sandboxing[cite: 31]. Gunicorn acts as a production-grade Web Server Gateway Interface 
+    (WSGI) that can spawn multiple worker threads to efficiently route public traffic streams to our code processes.
+
+Q3: What is the purpose of the 'requirements.txt' parameter file[cite: 32]?
+A3: Cloud application stacks build completely inside empty container layers. The PaaS engine reads the 
+    dependencies list mapped inside 'requirements.txt' to figure out exactly what framework extensions need 
+    to be pulled down and installed into the remote host runtime module collection before boot[cite: 32].
+======================================================================

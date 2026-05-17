@@ -1,0 +1,119 @@
+======================================================================
+    PRACTICAL SESSION GUIDE: GIT & GITHUB VERSION CONTROL COMMANDS
+======================================================================
+
+This document provides a clean, step-by-step checklist of the exact 
+Git commands required to initialize a local project, link it to 
+GitHub, and upload your files during a 1-hour practical lab session.
+
+----------------------------------------------------------------------
+PHASE 1: INITIAL IDENTITY SETUP (Run once per system configuration)
+----------------------------------------------------------------------
+
+1. Set Global Username
+   Command:
+   git config --global user.name "Your Name"
+   
+   Explanation:
+   Tells Git your structural author name. Every save point (commit) 
+   you create will be tagged with this identity so teammates know 
+   who wrote the code changes.
+
+2. Set Global Email
+   Command:
+   git config --global user.email "your.email@example.com"
+   
+   Explanation:
+   Associates your email address with your Git commits. This email 
+   should ideally match the email address used to create your GitHub 
+   online account.
+
+----------------------------------------------------------------------
+PHASE 2: LOCAL INITIALIZATION & PREPARATION (Run inside project folder)
+----------------------------------------------------------------------
+
+3. Initialize Empty Git Repository
+   Command:
+   git init
+   
+   Explanation:
+   Creates a hidden '.git' metadata folder inside your current active 
+   directory. This turns a standard local workspace folder into a trackable 
+   Git repository capable of monitoring file changes.
+
+4. Stage Project Files
+   Command:
+   git add .
+   
+   Explanation:
+   Moves your files out of the Working Directory and inserts them safely 
+   into the Staging Area (Index). The dot '.' character acts as a wildcard 
+   modifier telling Git to stage all new, modified, or deleted files 
+   in the entire folder.
+
+5. Record Snapshot Point
+   Command:
+   git commit -m "Initial project upload"
+   
+   Explanation:
+   Permanently saves your staged changes as a concrete version history 
+   checkpoint. The '-m' flag allows you to attach a short descriptive log 
+   message tracking the changes made in this revision.
+
+6. Configure Production Branch Direction
+   Command:
+   git branch -M main
+   
+   Explanation:
+   Forces the renaming of your local active branch to 'main'. This ensures 
+   seamless compliance with modern server standards on GitHub, which uses 
+   'main' as its default operational branch instead of legacy terms like 'master'.
+
+----------------------------------------------------------------------
+PHASE 3: REMOTE SYNCHRONIZATION (Pushing Code to the Web)
+----------------------------------------------------------------------
+
+7. Add Remote Server Mapping
+   Command:
+   git remote add origin https://github.com/your-username/my-first-repo.git
+   
+   Explanation:
+   Creates a shortcut link alias named 'origin' pointing directly to the 
+   blank public repository you created on the GitHub cloud servers. 
+   Replace the URL with your unique repository address from your browser.
+
+8. Upload Commits to Cloud Host
+   Command:
+   git push -u origin main
+   
+   Explanation:
+   Transfers all local machine version history snapshots securely over 
+   to the remote cloud database. The '-u' (upstream) switch permanently 
+   remembers the mapping between your local main branch and remote origin server, 
+   allowing you to simply type 'git push' for all subsequent uploads.
+
+======================================================================
+                 COMMON LAB VIVA QUESTIONS ON GIT
+======================================================================
+
+Q1: What is the main difference between Git and GitHub?
+A1: Git is a local open-source software tool designed for version control 
+    tracking directly on a developer's machine. GitHub is a web-based 
+    hosting service that holds copies of Git repositories online in the cloud 
+    for collaborative backup.
+
+Q2: What is the purpose of the Staging Area in Git?
+A2: The Staging Area acts as a preview workspace wrapper. It allows you to 
+    selectively group specific file modifications together and inspect what 
+    will be included in the next version snapshot before executing a commit.
+
+Q3: What does the command 'git status' do?
+A3: It displays the current state of your repository. It explicitly outlines 
+    which files have been modified but not staged, which files are staged 
+    waiting to be committed, and any untracked items present.
+
+Q4: What happens if you run 'git init' on an existing folder?
+A4: Running 'git init' on an existing folder does not destroy or overwrite 
+    your project files. It simply introduces the hidden '.git' management 
+    folder inside it, enabling version control capabilities over those files.
+======================================================================

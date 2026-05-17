@@ -1,0 +1,117 @@
+======================================================================
+     COMMAND BREAKDOWN & STEP-BY-STEP DOCKER APPLICATION GUIDE
+======================================================================
+
+This document provides the complete, step-by-step procedure to execute 
+your Docker assignment on Windows using the Docker Desktop application, 
+followed by a detailed syntax analysis of the core interactive command.
+
+----------------------------------------------------------------------
+PART 1: STEP-BY-STEP ASSIGNMENT EXECUTION ON WINDOWS
+----------------------------------------------------------------------
+
+Step 1: Open Docker Desktop
+* Launch the "Docker Desktop" application from your Windows Start Menu.
+* Wait for the whale icon in the bottom-left corner to turn solid GREEN. 
+  This confirms the Docker daemon engine is fully active.
+
+Step 2: Launch Windows Terminal or PowerShell
+* Press the Windows Key, type "PowerShell" (or "cmd"), and press Enter.
+* Run the verification command to confirm Windows can talk to Docker:
+  docker --version
+
+Step 3: Download the Base Operating System Image
+* Pull the official, read-only Ubuntu template from Docker Hub:
+  docker pull ubuntu
+
+Step 4: Verify Local Image Storage
+* Check your local cache to confirm the image downloaded successfully:
+  docker images
+
+Step 5: Launch and Enter the Interactive Container
+* Run the primary command to create, name, and jump inside the container:
+  docker run -it --name my_container ubuntu /bin/bash
+* NOTICE: Your prompt will change from a Windows path (PS C:\>) to a 
+  Linux root prompt (root@a1b2c3d4e5f6:/#). You are now inside Linux!
+* Type 'ls' to view the isolated container filesystem.
+* Type 'exit' to close the session and return safely to Windows.
+
+Step 6: Check Container State History
+* View all containers on your system to confirm yours was created:
+  docker ps -a
+
+----------------------------------------------------------------------
+PART 2: DETAILED COMMAND SYNTAX ANALYSIS
+----------------------------------------------------------------------
+
+THE TARGET COMMAND:
+docker run -it --name my_container ubuntu /bin/bash
+
+1. "docker" 
+   * Type: System Binary / Command Executable
+   * Role: Calls the underlying Docker engine software installed on the 
+     Windows system path to accept incoming API instructions.
+
+2. "run"
+   * Type: Docker Core Sub-Command
+   * Role: Directs the Docker engine to perform a dual-action process: 
+     it dynamically creates a new writeable layer over the specified 
+     image template and immediately boots it up as an active container.
+
+3. "-it"
+   * Type: Combined Operational Flags
+   * Role: Merges two separate operational parameters into a single shorthand:
+     - '-i' (interactive): Forces the container's standard input stream 
+       (stdin) to remain wide open, allowing you to send keystrokes.
+     - '-t' (tty): Allocates a pseudo-TTY terminal window wrapper, mapping 
+       a Linux terminal visual screen right inside your Windows terminal.
+
+4. "--name"
+   * Type: Static Syntax Flag (NOT A PLACEHOLDER)
+   * Role: A strict configuration keyword. It explicitly informs the daemon 
+     that the exact next string typed by the operator is to be assigned as 
+     the permanent identity string for the newly instantiated container.
+
+5. "my_container"
+   * Type: User-Defined Variable / TRUE PLACEHOLDER
+   * Role: This is your custom naming value. You can change this text string 
+     to absolutely anything you prefer (e.g., test_env, workspace_v1). 
+     Note: If you leave the "--name" flag out entirely, Docker automatically 
+     generates a random combination of an adjective and a famous scientist's 
+     last name as a fallback identifier.
+
+6. "ubuntu"
+   * Type: Target Image Identifier (Blueprint)
+   * Role: Specifies the read-only file system template pattern to pull 
+     from the local caching layer (or download from Docker Hub) to construct 
+     the container foundation.
+
+7. "/bin/bash"
+   * Type: Execution Target Binary Script
+   * Role: Overrides the image's default entrypoint to execute a standard Linux 
+     Bash shell interpreter shell the precise millisecond the container state 
+     transitions to active.
+
+======================================================================
+                 CRITICAL LAB VIVA QUESTIONS ON SYNTAX
+======================================================================
+
+Q1: Can you swap the order of parameters arbitrarily in this command?
+A1: No. Command options and flags (like -it and --name) must precede the 
+    positional image identifier name ('ubuntu'). Any parameter appended 
+    AFTER the image name is interpreted by Docker as an execution command 
+    passed directly to the inside of the container itself (like '/bin/bash').
+
+Q2: What happens if you try to execute this command twice without changing 
+    the "my_container" parameter value?
+A2: The Docker daemon will reject the second execution command with an HTTP 
+    409 conflict error, stating that the container name "my_container" is 
+    already in use by an existing container resource. You must either delete 
+    the old container or assign a new name.
+
+Q3: Is the string "/bin/bash" required every time you start a container?
+A3: No. Many base images contain a default CMD directive built inside their 
+    metadata layer that automatically launches an interactive shell or service. 
+    Explicitly passing "/bin/bash" guarantees an overriding direct entry 
+    into a Bash command prompt interface environment.
+======================================================================

@@ -1,0 +1,9 @@
+Click on File -> Preferences (on newer VirtualBox versions, this is under Tools -> Network -> NAT Networks tab).  Click on the Add a New NAT Network icon (the + sign).
+
+select your first Virtual Machine
+Settings->Network tab->Under Attached to:, select NAT Network
+
+ifconfig
+touch transfer.txt
+nano transfer.txt
+scp transfer.txt vagrant@172.168.2.5:/home/vagrant (dest ka h)

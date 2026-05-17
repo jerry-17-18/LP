@@ -1,0 +1,228 @@
+======================================================================
+     COMPLETE STEP-BY-STEP NODE.JS + MONGODB CRUD API & THUNDER CLIENT GUIDE
+======================================================================
+
+This document contains everything you need to set up, build, run, and 
+comprehensively test a REST API with four routes (CRUD operations) 
+using Node.js, Express, MongoDB, and the VS Code Thunder Client extension.
+
+----------------------------------------------------------------------
+PHASE 1: ENVIRONMENT & DATABASE INITIALIZATION
+----------------------------------------------------------------------
+
+Step 1: Create a Project Directory
+* Open your Command Prompt or PowerShell and create a new folder:
+  mkdir node-mongodb-crud
+* Move inside that newly created folder:
+  cd node-mongodb-crud
+
+Step 2: Initialize the Node.js Project
+* Run the initialization command to create your package.json file:
+  npm init -y
+
+Step 3: Install Required Dependencies
+* Install Express (web framework) and Mongoose (MongoDB object modeling tool):
+  npm install express mongoose
+
+----------------------------------------------------------------------
+PHASE 2: PROJECT STRUCTURE CREATION
+----------------------------------------------------------------------
+
+Step 4: Create the Script File
+* Inside your 'node-mongodb-crud' project folder, create a server file named 'server.js'.
+
+Your directory structure will look like this:
+node-mongodb-crud/
+│
+├── node_modules/          (Auto-generated)
+├── package.json           (Auto-generated)
+├── package-lock.json      (Auto-generated)
+└── server.js              (Your Unified Database & API Script)
+
+----------------------------------------------------------------------
+PHASE 3: COMPLETE APP CODE IMPLEMENTATION
+----------------------------------------------------------------------
+
+Step 5: Navigate to server.js
+* Open this file in your text editor and paste the following complete 
+  code block. It connects to MongoDB, sets up a Student data schema, 
+  creates a friendly landing view for browser checks, and exposes the 
+  4 required CRUD endpoints:
+
+const express = require('express');
+const mongoose = require('mongoose');
+
+const app = express();
+const PORT = 3000;
+
+// Middleware to parse incoming JSON payloads
+app.use(express.json());
+
+// 1. MONGODB CONNECTION SETUP
+// Connects to local MongoDB database named 'studentDB'
+mongoose.connect('mongodb://127.0.0.1:27017/studentDB')
+    .then(() => console.log('Successfully connected to MongoDB.'))
+    .catch(err => console.error('MongoDB connection error:', err));
+
+// 2. DATABASE SCHEMA & MODEL DEFINITION
+const studentSchema = new mongoose.Schema({
+    name: { type: String, required: true },
+    rollNo: { type: Number, required: true, unique: true },
+    course: { type: String, required: true }
+});
+
+const Student = mongoose.model('Student', studentSchema);
+
+// 3. FRIENDLY ROOT ROUTE (To avoid "Cannot GET /" errors in browser)
+app.get('/', (req, res) => {
+    res.send(`
+        <div style="font-family: Arial, sans-serif; text-align: center; margin-top: 50px;">
+            <h1 style="color: #155724; background-color: #d4edda; display: inline-block; padding: 15px 25px; border-radius: 8px;">
+                ✓ Node.js CRUD API Server is Active
+            </h1>
+            <p style="color: #666; font-size: 18px;">Navigate to <a href="/api/students" style="color: #007bff; font-weight: bold; text-decoration: none;">/api/students</a> to view live MongoDB data profiles.</p>
+        </div>
+    `);
+});
+
+// 4. REST API ENDPOINTS (CRUD OPERATIONS)
+
+// --- OPERATION A: CREATE (POST) ---
+app.post('/api/students', async (req, res) => {
+    try {
+        const newStudent = new Student(req.body);
+        const savedStudent = await newStudent.save();
+        res.status(201).json(savedStudent);
+    } catch (error) {
+        res.status(400).json({ message: error.message });
+    }
+});
+
+// --- OPERATION B: READ ALL (GET) ---
+app.get('/api/students', async (req, res) => {
+    try {
+        const students = await Student.find();
+        res.status(200).json(students);
+    } catch (error) {
+        res.status(500).json({ message: error.message });
+    }
+});
+
+// --- OPERATION C: UPDATE BY ID (PUT) ---
+app.put('/api/students/:id', async (req, res) => {
+    try {
+        const updatedStudent = await Student.findByIdAndUpdate(
+            req.params.id, 
+            req.body, 
+            { new: true, runValidators: true } // Returns modified doc and validates data
+        );
+        if (!updatedStudent) return res.status(404).json({ message: "Student record not found" });
+        res.status(200).json(updatedStudent);
+    } catch (error) {
+        res.status(400).json({ message: error.message });
+    }
+});
+
+// --- OPERATION D: DELETE BY ID (DELETE) ---
+app.delete('/api/students/:id', async (req, res) => {
+    try {
+        const deletedStudent = await Student.findByIdAndDelete(req.params.id);
+        if (!deletedStudent) return res.status(404).json({ message: "Student record not found" });
+        res.status(200).json({ message: "Student record deleted successfully" });
+    } catch (error) {
+        res.status(500).json({ message: error.message });
+    }
+});
+
+// 5. SERVER LIFECYCLE INITIALIZATION
+app.listen(PORT, () => {
+    console.log(`Server is running at http://localhost:${PORT}`);
+});
+
+----------------------------------------------------------------------
+PHASE 4: RUNNING AND TESTING SYSTEM VIA THUNDER CLIENT
+----------------------------------------------------------------------
+
+Step 6: Start the Project Application
+* Make sure your local MongoDB server is active in the background.
+* In your project folder terminal, execute the start command:
+  node server.js
+* You should see these confirmation console lines:
+  "Server is running at http://localhost:3000"
+  "Successfully connected to MongoDB."
+
+Step 7: Testing Operations inside VS Code Thunder Client
+* Open VS Code, look at the far-left activity sidebar, and click the Lightning Bolt icon.
+* Click on the "New Request" button.
+
+--- TEST 1: CREATE (POST METHOD) ---
+1. Set the dropdown HTTP verb to "POST".
+2. Paste the URL: http://localhost:3000/api/students
+3. Click on the "Body" sub-tab right underneath the URL bar and select the "JSON" radio button.
+4. Paste the following mock payload into the text area block:
+   {
+     "name": "Alice Smith",
+     "rollNo": 102,
+     "course": "Cyber Security"
+   }
+5. Click the blue "Send" button.
+6. Observe the Response pane on the right: You will see a "201 Created" status, and an autogenerated database identification string named "_id" (e.g., "6647a2...").
+7. COPY THAT UNIQUE "_id" VALUE STRING! You will need it for the update and delete operations.
+
+--- TEST 2: READ ALL (GET METHOD) ---
+1. Open a new request tab in Thunder Client.
+2. Set the HTTP verb dropdown menu selection to "GET".
+3. Paste the URL: http://localhost:3000/api/students
+4. Leave the "Body" tab completely empty.
+5. Click the blue "Send" button.
+6. Observe the Response pane: You will see a "200 OK" status, and a JSON array containing the record for Alice Smith.
+
+--- TEST 3: UPDATE RECORD (PUT METHOD) ---
+1. Open a new request tab in Thunder Client.
+2. Set the HTTP verb dropdown menu selection to "PUT".
+3. Modify the URL string by appending the unique ID string you copied from TEST 1 directly onto the end:
+   http://localhost:3000/api/students/PASTE_YOUR_COPIED_ID_HERE
+4. Head to the "Body" sub-tab, choose "JSON", and enter the field parameters you want to change:
+   {
+     "course": "Cloud Computing Engineering"
+   }
+5. Click the blue "Send" button.
+6. Observe the Response pane: You will see a "200 OK" status, and the response data on screen will show that Alice’s course track has been dynamically modified to "Cloud Computing Engineering".
+
+--- TEST 4: DELETE RECORD (DELETE METHOD) ---
+1. Open a new request tab in Thunder Client.
+2. Set the HTTP verb dropdown menu selection to "DELETE".
+3. Maintain the same targeted route URL configuration with the trailing document ID:
+   http://localhost:3000/api/students/PASTE_YOUR_COPIED_ID_HERE
+4. Keep the "Body" input payload tab completely empty.
+5. Click the blue "Send" button.
+6. Observe the Response pane: You will receive a "200 OK" status returning the clean deletion receipt text: `{"message": "Student record deleted successfully"}`.
+
+======================================================================
+                 CRITICAL LAB VIVA QUESTIONS ON CRUD
+======================================================================
+
+Q1: What does CRUD stand for and how does it map to HTTP methods?
+A1: CRUD stands for Create, Read, Update, and Delete. It maps directly to 
+    standard HTTP methods as follows:
+    - Create maps to POST
+    - Read maps to GET
+    - Update maps to PUT or PATCH
+    - Delete maps to DELETE
+
+Q2: What is the role of Mongoose in this Node.js setup?
+A2: Mongoose is an Object Data Modeling (ODM) library for MongoDB and Node.js. 
+    It provides a strict schema-based solution to model application data, handles 
+    database connection pooling, and simplifies interaction with the database using 
+    built-in helper commands (like .find(), .save(), and .findByIdAndUpdate()).
+
+Q3: Why do we use 'app.use(express.json())' middleware?
+A3: By default, Node.js and Express cannot parse incoming JSON strings inside the 
+    request body automatically. This built-in middleware parses incoming incoming data 
+    payloads cleanly, populating the 'req.body' object property for easy programmatic access.
+
+Q4: What is the purpose of '{ new: true }' inside findByIdAndUpdate()?
+A4: By default, MongoDB returns the original document *before* the modification took 
+    place when updating records. Setting the option parameter '{ new: true }' overrides 
+    this mechanism, forcing Mongoose to return the newly updated version of the document.
+======================================================================

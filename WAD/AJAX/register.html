@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>User Registration</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light p-5">
+
+    <div class="container" style="max-width: 500px;">
+        <div class="card shadow-sm p-4">
+            <h3 class="text-center mb-4">Registration Form</h3>
+            
+            <form id="regForm">
+                <div class="mb-3">
+                    <label class="form-label">Full Name</label>
+                    <input type="text" id="username" class="form-control" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Email Address</label>
+                    <input type="email" id="useremail" class="form-control" required>
+                </div>
+                <button type="submit" class="btn btn-primary w-100">Register</button>
+            </form>
+            
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('regForm').addEventListener('submit', function(e) {
+            e.preventDefault(); // Prevent standard page reload
+
+            // 1. Grab values from the input fields
+            const name = document.getElementById('username').value;
+            const email = document.getElementById('useremail').value;
+            const userData = { name: name, email: email };
+
+            // 2. Local Storage Logic: Retrieve existing array or create a new one
+            let usersArray = JSON.parse(localStorage.getItem('registeredUsers')) || [];
+            usersArray.push(userData); // Push new user object to array
+            localStorage.setItem('registeredUsers', JSON.stringify(usersArray)); // Save back to local storage
+
+            // 3. AJAX POST Method using standard Fetch API
+            fetch('https://reqres.in/api/users', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(userData)
+            })
+            .then(response => response.json())
+            .then(data => {
+                alert('AJAX POST Successful! Server Response ID: ' + data.id);
+                // 4. Redirect to the data list page
+                window.location.href = 'list.html';
+            })
+            .catch(error => console.error('Error with AJAX POST:', error));
+        });
+    </script>
+</body>
+</html>

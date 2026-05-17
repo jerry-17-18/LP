@@ -1,0 +1,239 @@
+======================================================================
+     COMPLETE STEP-BY-STEP CLOUDSIM SCHEDULING ALGORITHM GUIDE
+======================================================================
+
+This document contains everything you need to set up CloudSim in your IDE, 
+implement custom FCFS (First-Come, First-Served) and SJF (Shortest Job 
+First) scheduling algorithms, run the simulation, and review critical 
+lab viva evaluation parameters.
+
+----------------------------------------------------------------------
+PHASE 1: ENVIRONMENT SETUP & PROJECT INITIALIZATION
+----------------------------------------------------------------------
+
+Step 1: Verify System Prerequisites
+* Ensure that the Java Development Kit (JDK) is installed and mapped to 
+  your system's environment path variable[cite: 244, 275].
+* Launch your Java Integrated Development Environment (IDE), such as 
+  Eclipse[cite: 241, 245, 277].
+
+Step 2: Initialize a New Java Project
+* In Eclipse, navigate to the top-menu bar and select: 
+  File -> New -> Java Project[cite: 248].
+* Assign a recognizable name to your project (e.g., 'CloudSimScheduling') 
+  and click "Finish".
+
+Step 3: Import CloudSim Core Libraries
+* Unpack your downloaded CloudSim framework source archive directory on your 
+  local file system[cite: 243, 249].
+* Right-click on your newly created Java Project folder in the Eclipse Project 
+  Explorer, select "Import" -> "General" -> "File System", browse to your unpacked 
+  CloudSim directory, and select it to bring the library classes into your build classpath[cite: 243, 249].
+
+----------------------------------------------------------------------
+PHASE 2: SIMULATION SCRIPT CREATION
+----------------------------------------------------------------------
+
+Step 4: Create the Simulation Class File
+* Right-click on the 'src' directory of your Java Project, select New -> Class.
+* Name the class exactly: CloudSchedulingAssignment
+* Check the box to include the 'public static void main(String[] args)' method shell.
+
+Step 5: Implement the Core Simulation Logic
+* Open the 'CloudSchedulingAssignment.java' file and replace its entire structural contents 
+  with the following complete, unified programmatic simulation code block:
+
+import org.cloudbus.cloudsim.*;
+import org.cloudbus.cloudsim.core.CloudSim;
+import org.cloudbus.cloudsim.provisioners.BwProvisionerSimple;
+import org.cloudbus.cloudsim.provisioners.RamProvisionerSimple;
+import java.text.DecimalFormat;
+import java.util.*;
+
+public class CloudSchedulingAssignment {
+    private static List<Cloudlet> cloudletList;
+    private static List<Vm> vmlist;
+
+    public static void main(String[] args) {
+        // OPERATIONAL TOGGLE: Set to "FCFS" or "SJF" to switch evaluation mechanics
+        String schedulingAlgorithm = "SJF"; 
+
+        System.out.println("Starting CloudSim Simulation using " + schedulingAlgorithm + "...");
+
+        try {
+            // 1. INITIALIZE CLOUDSIM CORE PACKAGE
+            int num_user = 1;
+            Calendar calendar = Calendar.getInstance();
+            boolean trace_flag = false;
+            CloudSim.init(num_user, calendar, trace_flag);
+
+            // 2. CREATE DATACENTER RESOURCE PROVIDER
+            Datacenter datacenter0 = createDatacenter("Datacenter_0");
+
+            // 3. CREATE DATACENTER BROKER INSTANCE
+            DatacenterBroker broker = new DatacenterBroker("Broker_0");
+            int brokerId = broker.getId();
+
+            // 4. VIRTUAL MACHINE CONFIGURATION PROVISIONING
+            vmlist = new ArrayList<Vm>();
+            int vmid = 0;
+            int mips = 1000;
+            long size = 10000; 
+            int ram = 512; 
+            long bw = 1000;
+            int pesNumber = 1; 
+            String vmm = "Xen";
+
+            // Instantiate Virtual Machine utilizing Space-Shared allocation behavior
+            Vm vm = new Vm(vmid, brokerId, mips, pesNumber, ram, bw, size, vmm, new CloudletSchedulerSpaceShared());
+            vmlist.add(vm);
+            broker.submitVmList(vmlist);
+
+            // 5. CLOUDLET (USER REQUESTS WORKLOAD) INSTANTIATION
+            cloudletList = new ArrayList<Cloudlet>();
+            long fileSize = 300;
+            long outputSize = 300;
+            UtilizationModel utilizationModel = new UtilizationModelFull();
+
+            // Task 0: Medium-length task execution sequence
+            cloudletList.add(new Cloudlet(0, 40000, pesNumber, fileSize, outputSize, utilizationModel, utilizationModel, utilizationModel));
+            // Task 1: Long-length task execution sequence
+            cloudletList.add(new Cloudlet(1, 80000, pesNumber, fileSize, outputSize, utilizationModel, utilizationModel, utilizationModel));
+            // Task 2: Short-length task execution sequence
+            cloudletList.add(new Cloudlet(2, 10000, pesNumber, fileSize, outputSize, utilizationModel, utilizationModel, utilizationModel));
+
+            // Map standard structural user bindings
+            for (Cloudlet c : cloudletList) {
+                c.setUserId(brokerId);
+            }
+
+            // 6. SCHEDULING INTERCEPTION & SELECTION MECHANISMS
+            if (schedulingAlgorithm.equalsIgnoreCase("FCFS")) {
+                // First-Come, First-Served: Maintain original task entry queue order (0 -> 1 -> 2)
+                System.out.println(">> Strategy Mapped: Retaining native chronological submission array structure.");
+            } 
+            else if (schedulingAlgorithm.equalsIgnoreCase("SJF")) {
+                // Shortest Job First: Sort the collection array list ascending by burst length
+                System.out.println(">> Strategy Mapped: Dynamically sorting task index values by ascending instruction length.");
+                Collections.sort(cloudletList, new Comparator<Cloudlet>() {
+                    @Override
+                    public int compare(Cloudlet c1, Cloudlet c2) {
+                        return Long.compare(c1.getCloudletLength(), c2.getCloudletLength());
+                    }
+                });
+            }
+
+            // 7. DATA SUBMISSION & SIMULATION EXECUTION LOOP
+            broker.submitCloudletList(cloudletList);
+            CloudSim.startSimulation();
+            CloudSim.stopSimulation();
+
+            // 8. COLLECTION AND METRIC DISPLAY LOGIC
+            List<Cloudlet> newList = broker.getCloudletReceivedList();
+            printCloudletList(newList);
+
+            System.out.println("CloudSim evaluation environment complete.");
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
+    // Helper orchestration class setting up standard underlying physical Host parameters
+    private static Datacenter createDatacenter(String name) throws Exception {
+        List<Host> hostList = new ArrayList<Host>();
+        List<Pe> peList = new ArrayList<Pe>();
+        int mips = 1000;
+
+        peList.add(new Pe(0, new PeProvisionerSimple(mips)));
+
+        int hostId = 0;
+        int ram = 2048; 
+        long storage = 1000000; 
+        int bw = 10000;
+
+        hostList.add(new Host(
+            hostId,
+            new RamProvisionerSimple(ram),
+            new BwProvisionerSimple(bw),
+            storage,
+            peList,
+            new VmSchedulerSpaceShared(peList)
+        ));
+
+        LinkedList<Storage> storageList = new LinkedList<Storage>();
+        DatacenterCharacteristics characteristics = new DatacenterCharacteristics(
+                "x86", "Linux", "Xen", hostList, 0.0, 3.0, 0.05, 0.1, 0.03);
+
+        return new Datacenter(name, characteristics, new VmAllocationPolicySimple(hostList), storageList, 0);
+    }
+
+    // Tabular programmatic UI data logger
+    private static void printCloudletList(List<Cloudlet> list) {
+        int size = list.size();
+        Cloudlet cloudlet;
+
+        String indent = "    ";
+        System.out.println("\n========= SIMULATION REVISION EXECUTION MATRIX =========");
+        System.out.println("Cloudlet ID" + indent + "STATUS" + indent + "Data Center ID" + indent + "VM ID" + indent + "Time Passed" + indent + "Start Time" + indent + "Finish Time");
+
+        DecimalFormat dft = new DecimalFormat("###.##");
+        for (int i = 0; i < size; i++) {
+            cloudlet = list.get(i);
+            System.out.print(indent + cloudlet.getCloudletId() + indent + indent);
+
+            if (cloudlet.getCloudletStatus() == Cloudlet.SUCCESS) {
+                System.out.println("SUCCESS" + indent + indent + cloudlet.getResourceId() + indent + indent + indent + cloudlet.getVmId() + indent + indent + dft.format(cloudlet.getActualCPUTime()) + indent + indent + dft.format(cloudlet.getExecStartTime()) + indent + indent + dft.format(cloudlet.getFinishTime()));
+            }
+        }
+    }
+}
+
+----------------------------------------------------------------------
+PHASE 3: VERIFICATION RUN TIME STEPS
+----------------------------------------------------------------------
+
+Step 6: Testing First-Come, First-Served (FCFS) Mode
+* Ensure that the configuration string at line 12 is defined as: "FCFS".
+* Right-click your java editor view -> Select "Run As" -> "Java Application".
+* Check your system console output: Notice that Cloudlet IDs are executed in 
+  their default raw order (0, 1, then 2). Long Task 1 blocks the queue, forcing 
+  Task 2 to wait through a large turnaround backlog.
+
+Step 7: Testing Shortest Job First (SJF) Mode
+* Change the configuration string tracking token variable at line 12 to: "SJF".
+* Execute the script as a Java Application once more.
+* Check your console logs: Notice the Cloudlet IDs are executed in sorted sequence 
+  (ID 2 runs first because its length is lowest, followed by ID 0, then ID 1). This 
+  minimizes average waiting metrics.
+
+======================================================================
+                 CRITICAL LAB VIVA QUESTIONS ON CLOUDSIM
+======================================================================
+
+Q1: What is CloudSim and what are its performance evaluation limits?
+A1: CloudSim is a modular, self-contained simulation framework tool written in 
+    Java[cite: 150, 200, 240]. It allows cloud architects to test and analyze infrastructural 
+    provisioning configurations, task distribution logic, and load balancing scripts 
+    without handling actual software deployment operations or bearing hardware running 
+    costs[cite: 200, 201, 205].
+
+Q2: What is a Cloudlet in this environment framework?
+A2: A Cloudlet models an application-level workload service request package 
+    deployed to cloud networks[cite: 233, 234]. It encapsulates tracking details 
+    such as data execution instruction length, input configuration file sizing metadata, 
+    and output data transmission caps[cite: 233, 235].
+
+Q3: Explain the structural difference between Space-Shared and Time-Shared scheduling.
+A3: Space-Shared allocations dedicate specific virtual processor cores exclusively to 
+    a single targeted execution task, releasing the resource hardware ONLY when that 
+    task finishes running[cite: 137]. Time-Shared scheduling cuts system core runtimes 
+    into discrete rotational time slots (slices), cycling processing priorities across 
+    multiple tasks simultaneously[cite: 139, 140].
+
+Q4: How did we implement new algorithms if they weren't natively inside CloudSim?
+A4: Since CloudSim maps execution timestamps abstractly based on the positional order 
+    of lists passed to the DatacenterBroker, we can intercept the collection sequence 
+    prior to submission[cite: 207, 267]. By maintaining native entry lists we execute FCFS, 
+    and by sorting items dynamically via Collections.sort() comparing length attributes, 
+    we execute SJF.
+======================================================================

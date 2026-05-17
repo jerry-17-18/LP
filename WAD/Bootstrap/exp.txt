@@ -1,0 +1,89 @@
+======================================================================
+         PRACTICAL SESSION VIVA GUIDE: ADMIN DASHBOARD EXPLANATION
+======================================================================
+
+This document explains how your HTML/Bootstrap admin dashboard code 
+works. Use these points to quickly revise for your practical viva or 
+to include in your lab report.
+
+----------------------------------------------------------------------
+1. OVERALL PAGE LAYOUT (<div class="row">)
+----------------------------------------------------------------------
+The entire web page is divided horizontally into two primary columns 
+using Bootstrap's 12-column grid system:
+
+* The Sidebar Navigation (col-md-3 col-lg-2): 
+  On medium screens (like tablets), it occupies 3 out of 12 columns. 
+  On large screens (desktops), it shrinks to occupy 2 columns to 
+  leave more room for data.
+  
+* The Main Content Area (col-md-9 col-lg-10): 
+  This occupies the remaining space of the screen grid (either 9 
+  or 10 columns wide) to display your statistics cards and logs.
+
+----------------------------------------------------------------------
+2. THE SIDEBAR NAVIGATION VIA CSS
+----------------------------------------------------------------------
+* Background Theme (bg-dark text-white): 
+  Applies Bootstrap's standard dark gray background color palette 
+  and sets the contrast font color to solid white.
+  
+* Fixed Placement (position: fixed): 
+  Written inside the <style> tag, this rule locks the sidebar to the 
+  left margin. When scrolling through the system logs, the sidebar 
+  remains stationary while the main content moves up and down.
+  
+* Responsive Control (@media (min-width: 768px)): 
+  This media query guarantees that the sidebar only locks to the side 
+  on screens wider than 768px (tablets/desktops). On smaller screens 
+  (mobile phones), the layout breaks the fixed rule, allowing the menu 
+  to stack neatly at the top of the interface.
+
+----------------------------------------------------------------------
+3. RESPONSIVE STATISTICS CARDS (col-12 col-sm-6 col-lg-4)
+----------------------------------------------------------------------
+To make the e-commerce, college, and exam cards scale dynamically on 
+all screens without overlapping, we use a combination of screen sizes:
+
+* col-12 (Mobile View): 
+  On narrow mobile screens, each card claims all 12 columns (100% 
+  width), creating a single vertical stack.
+  
+* col-sm-6 (Tablet View): 
+  On small-to-medium displays, each card scales to 6 columns (50% 
+  width), arranging them cleanly as two cards per row.
+  
+* col-lg-4 (Desktop View): 
+  On large monitors, each card utilizes 4 columns (33.3% width), 
+  allowing all three statistics blocks to sit inside a single row.
+  
+* g-3 (Gutters): 
+  A helper class that generates standard spacing gaps between your cards 
+  so they never run into each other.
+
+----------------------------------------------------------------------
+4. DESIGN UTILITY CLASSES (card, shadow-sm, bg-*)
+----------------------------------------------------------------------
+Instead of manually typing long custom CSS styling lines, the code 
+implements Bootstrap's rapid design classes:
+
+* card: Formats a clean border container with rounded edges and white fill.
+* bg-primary / bg-success / bg-warning: Automatically tints background elements 
+  to contextual indicators (Blue for E-commerce, Green for College, 
+  and Yellow/Amber for Exam modules).
+* shadow-sm: Blends a soft drop-shadow underneath elements for modern depth.
+* fw-bold: Toggles font weights to heavy bold text formatting instantly.
+
+----------------------------------------------------------------------
+5. CONTAINER PROTECTION FOR TABLES (table-responsive)
+----------------------------------------------------------------------
+Standard data tables often break responsive layouts on small screens 
+because text grids cannot contract past a certain pixel width.
+
+* The solution is wrapping the table inside a <div class="table-responsive"> 
+  container element. 
+* When a mobile device accesses the panel, Bootstrap limits the physical 
+  width of the table grid and inserts an intuitive horizontal swipe gesture 
+  directly over the rows. This preserves the sizing properties of the 
+  surrounding workspace components.
+======================================================================
